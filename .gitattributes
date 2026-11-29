@@ -3,4 +3,3 @@
 
 # Excluded from `composer create-project` archives
 /docs export-ignore
-/.github export-ignore

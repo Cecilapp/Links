@@ -127,6 +127,13 @@ composer build
 
 Then just deploy the content of the `_site` directory to your web hosting solution.
 
+Ready-to-use configurations are provided for [Netlify](netlify.toml), [Vercel](vercel.json) and [GitHub Pages](.github/workflows/build.yml).
+
+To deploy with GitHub Pages, set _Settings > Pages > Source_ to _GitHub Actions_: the site is then built and deployed on every push to `main` (and only built on pull requests).
+
+> [!NOTE]
+> The Cecil version used to build the site is pinned with the `CECIL_VERSION` variable (in `netlify.toml`, `vercel.json` and `.github/workflows/build.yml`): update it to upgrade Cecil.
+
 ## Customize
 
 ### Buttons color
