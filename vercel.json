@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "curl -sSOL https://cecil.app/build.sh && bash ./build.sh",
+  "buildCommand": "curl -sSOL https://cecil.app/build.sh && CECIL_VERSION=9.31.1 bash ./build.sh",
   "outputDirectory": "_site",
   "headers": [
     {

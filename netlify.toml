@@ -2,6 +2,9 @@
   publish = "_site"
   command = "curl -sSOL https://cecil.app/build.sh && bash ./build.sh"
 
+[build.environment]
+  CECIL_VERSION = "9.31.1" # Cecil version used to build the site
+
 [context.production.environment]
   CECIL_ENV = "production"
 
