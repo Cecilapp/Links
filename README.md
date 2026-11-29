@@ -170,6 +170,13 @@ If you want to update the [_links_](https://github.com/Cecilapp/theme-links#read
 composer update
 ```
 
+> [!TIP]
+> After a themes update, clear the cache to avoid stale templates errors:
+>
+> ```bash
+> php cecil.phar cache:clear
+> ```
+
 ## License
 
 _Links_ is a free software distributed under the terms of the MIT license.
