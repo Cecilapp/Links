@@ -22,11 +22,11 @@ composer create-project cecil/links --ask
 You can easily preview your site locally with the following command:
 
 ```bash
-php cecil.phar serve --open
+composer serve
 ```
 
 > [!TIP]
-> The option `--open` automatically opens your site in the default web browser.
+> This is a shortcut for `php cecil.phar serve --open`: the option `--open` automatically opens your site in the default web browser.
 
 ### Configuration
 
@@ -122,7 +122,7 @@ Each `links` block is displayed as a separate list of buttons.
 Run the following command:
 
 ```bash
-php cecil.phar build
+composer build
 ```
 
 Then just deploy the content of the `_site` directory to your web hosting solution.
@@ -146,8 +146,10 @@ links:
 You can customize theme through the file `./assets/tailwind.css`, then rebuild CSS:
 
 ```bash
-composer run css:build
+composer css:build
 ```
+
+Use `composer css:watch` to rebuild CSS on every change.
 
 > [!NOTE]
 > The [Tailwind CSS](https://tailwindcss.com) standalone binary is automatically downloaded by [`tailwind-builder`](https://github.com/ArnaudLigny/tailwind-builder): Node.js is not required.
