@@ -1,0 +1,65 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CECIL_VERSION: 9.31.1 # Cecil version used to build the site
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+
+      - name: Setup Pages
+        id: pages
+        if: github.event.repository.has_pages
+        uses: actions/configure-pages@v6
+
+      # Overrides `baseurl` with the GitHub Pages URL (an empty variable would break the build)
+      - name: Set base URL
+        if: steps.pages.outputs.base_url
+        run: echo "CECIL_BASEURL=${{ steps.pages.outputs.base_url }}/" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: curl -sSOL https://cecil.app/build.sh && bash ./build.sh
+
+      - name: Upload artifact
+        if: github.event.repository.has_pages && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  # Deploy to GitHub Pages, if enabled (Settings > Pages > Source: GitHub Actions)
+  deploy:
+    if: github.event.repository.has_pages && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

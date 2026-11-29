@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Excluded from `composer create-project` archives
+/docs export-ignore

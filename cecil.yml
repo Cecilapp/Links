@@ -15,8 +15,6 @@ social:
     url: https://threads.net
   x:
     url: https://x.com
-    site: John Doe
-    creator: John Doe
   instagram:
     url: https://instagram.com
   youtube:
@@ -25,7 +23,6 @@ social:
     url: https://linkedin.com
   github:
     url: https://github.com
-    username: John Doe
 avatar: avatar.png
 image: avatar.png # Open Graph image
 # CSS theme and buttons colors
@@ -65,7 +62,6 @@ languages:
 # themes
 theme:
   - links
-  - fontawesome
   - pwa
   - redirects
   - headers

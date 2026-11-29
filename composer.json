@@ -3,6 +3,8 @@
   "description": "Links is a Linktree alternative powered by Cecil, Tailwind CSS and Font Awesome.",
   "license": "MIT",
   "type": "project",
+  "keywords": ["cecil", "linktree", "links", "static-site", "tailwindcss"],
+  "homepage": "https://links.cecil.app",
   "authors": [
     {
       "name": "Arnaud Ligny",
@@ -12,15 +14,30 @@
     }
   ],
   "require": {
+    "php": ">=8.3",
     "cecil/theme-links": "^3.2",
     "cecil/theme-pwa": "^3.0",
     "cecil/theme-redirects": "^2.1",
     "cecil/theme-headers": "^2.1"
   },
   "scripts": {
-    "post-create-project-cmd": "curl -LO https://cecil.app/cecil.phar",
-    "css:watch": "vendor/bin/tailwind-builder assets/tailwind.css --watch",
+    "post-create-project-cmd": "@php -r \"copy('https://cecil.app/cecil.phar', 'cecil.phar');\"",
+    "serve": [
+      "Composer\\Config::disableProcessTimeout",
+      "@php cecil.phar serve --open"
+    ],
+    "build": "@php cecil.phar build",
+    "css:watch": [
+      "Composer\\Config::disableProcessTimeout",
+      "vendor/bin/tailwind-builder assets/tailwind.css --watch"
+    ],
     "css:build": "vendor/bin/tailwind-builder assets/tailwind.css --minify"
+  },
+  "scripts-descriptions": {
+    "serve": "Preview the site locally",
+    "build": "Build the site in the _site directory",
+    "css:watch": "Rebuild CSS on changes",
+    "css:build": "Build minified CSS"
   },
   "config": {
     "allow-plugins": {
