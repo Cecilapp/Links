@@ -26,7 +26,7 @@ php cecil.phar serve --open
 ```
 
 > [!TIP]
-> The option `--open` automatically open your site in the default web browser.
+> The option `--open` automatically opens your site in the default web browser.
 
 ### Configuration
 
@@ -34,7 +34,7 @@ Define site configuration and social identities in [`cecil.yml`](cecil.yml):
 
 ```yaml
 title: <main title>
-baseurl: <site URL, with a final backslash>
+baseurl: <site URL, with a trailing slash>
 baseline: "<short presentation>" # optional, recommended
 description: "<SEO description>" # optional, recommended
 author: # used by metatags, optional
@@ -44,11 +44,12 @@ author: # used by metatags, optional
 social: # social identities
   <name>: # github, linkedin, instagram, youtube, mastodon, bluesky, threads, twitter or x
     url: <url>
-avatar: avatar.png
+avatar: avatar.png # file in `assets/` (e.g. `assets/avatar.png`)
 image: avatar.png # Open Graph image, optional, recommended
 manifest:
-  background_color: "#fff" # PWA background color
-  theme_color: "#0369a1"   # theme color
+  background_color: "#EFF6FF" # PWA background color
+  theme_color: "#EFF6FF"      # theme color
+  theme_color_dark: "#162556" # theme color in dark mode
 serviceworker:
   enabled: false           # turns on PWA
 # buttons color
@@ -58,7 +59,9 @@ links:
 ```
 
 > [!TIP]
-> The exhaustive [Cecil](https://cecil/app) documentation is available at [cecil.app](https://cecil.app/documentation/configuration/).
+> Put your own avatar in `assets/avatar.png`: otherwise the default avatar of the theme is used.
+>
+> The exhaustive [Cecil](https://cecil.app) documentation is available at [cecil.app](https://cecil.app/documentation/configuration/).
 
 ### Manage page
 
@@ -77,10 +80,15 @@ blocks:
       - title: <title>
         url: <url>
         color: "<#hexa_code>" # hexadecimal color code, optional (e.g. "#1DA1F2")
-        icon: <style>:<name>  # Font Awesome icon (https://fontawesome.com/icons), optional (e.g. "brands:github")
+        icon: <style>:<name>  # Font Awesome icon (https://fontawesome.com/icons), optional (e.g. "brands:github", or "house" for a solid icon)
+      - title: <title>
+        url: <url>
+        fallback: <path or URL> # image used if no image is found on the website, optional
       - title: <title>
         url: <url>
         image: <path or URL> # displays an image instead of a button, optional
+      - image: <path or URL>
+        alt: <text>          # alternative text, used only if the link has no title
       - title: <title>
         video: <path>        # displays a video instead of a button, optional
   - name: social  # social identities
@@ -117,7 +125,7 @@ Run the following command:
 php cecil.phar build
 ```
 
-Then just deploy the content of __site_ directory to your web hosting solution.
+Then just deploy the content of the `_site` directory to your web hosting solution.
 
 ## Customize
 
@@ -141,11 +149,12 @@ You can customize theme through the file `./assets/tailwind.css`, then rebuild C
 composer run css:build
 ```
 
-> [Tailwind CSS](https://tailwindcss.com) is required.
+> [!NOTE]
+> The [Tailwind CSS](https://tailwindcss.com) standalone binary is automatically downloaded by [`tailwind-builder`](https://github.com/ArnaudLigny/tailwind-builder): Node.js is not required.
 
 ## Update
 
-If you want to update the [_links_](https://github.com/Cecilapp/theme-links#readme) theme and _component themes_ (i.e.: [_fontawesome_](https://github.com/Cecilapp/theme-fontawesome#readme), [_pwa_](https://github.com/Cecilapp/theme-pwa#readme) and [_netlity_](https://github.com/Cecilapp/theme-netlify#readme)) you must run the following command:
+If you want to update the [_links_](https://github.com/Cecilapp/theme-links#readme) theme and _component themes_ (i.e.: [_fontawesome_](https://github.com/Cecilapp/theme-fontawesome#readme), [_pwa_](https://github.com/Cecilapp/theme-pwa#readme), [_redirects_](https://github.com/Cecilapp/theme-redirects#readme) and [_headers_](https://github.com/Cecilapp/theme-headers#readme)) you must run the following command:
 
 ```bash
 composer update
