@@ -43,12 +43,13 @@ pages:
     xsl/atom:
       published: false
 # PWA
-manifest:
-  background_color: "#EFF6FF"
-  theme_color: "#EFF6FF"
-  theme_color_dark: "#162556"
-serviceworker:
-  enabled: false
+pwa:
+  manifest:
+    background_color: "#EFF6FF"
+    theme_color: "#EFF6FF"
+    theme_color_dark: "#162556"
+  serviceworker:
+    enabled: false
 # languages
 language: en
 languages:
