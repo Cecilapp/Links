@@ -12,10 +12,10 @@
     }
   ],
   "require": {
-    "cecil/theme-links": "^3.0",
-    "cecil/theme-pwa": "^2.21",
-    "cecil/theme-redirects": "^1.0",
-    "cecil/theme-headers": "^1.0"
+    "cecil/theme-links": "^3.2",
+    "cecil/theme-pwa": "^3.0",
+    "cecil/theme-redirects": "^2.1",
+    "cecil/theme-headers": "^2.1"
   },
   "scripts": {
     "post-create-project-cmd": "curl -LO https://cecil.app/cecil.phar",
