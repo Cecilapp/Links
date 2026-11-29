@@ -27,6 +27,7 @@ blocks:
       #  image: https://images.unsplash.com/photo-1739614621579-8f8f396c7412
       - title: Instagram
         url: https://www.instagram.com/vscode_love/
+        icon: brands:instagram # TODO: remove when Cecilapp/Cecil#2612 is fixed (website image not saved)
   - name: social
 ---
 Authoring optional rich content in _Markdown_ here 👋
