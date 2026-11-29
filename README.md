@@ -46,12 +46,13 @@ social: # social identities
     url: <url>
 avatar: avatar.png # file in `assets/` (e.g. `assets/avatar.png`)
 image: avatar.png # Open Graph image, optional, recommended
-manifest:
-  background_color: "#EFF6FF" # PWA background color
-  theme_color: "#EFF6FF"      # theme color
-  theme_color_dark: "#162556" # theme color in dark mode
-serviceworker:
-  enabled: false           # turns on PWA
+pwa:
+  manifest:
+    background_color: "#EFF6FF" # PWA background color
+    theme_color: "#EFF6FF"      # theme color
+    theme_color_dark: "#162556" # theme color in dark mode
+  serviceworker:
+    enabled: false             # turns on PWA
 # buttons color
 links:
   buttons:
@@ -168,6 +169,13 @@ If you want to update the [_links_](https://github.com/Cecilapp/theme-links#read
 ```bash
 composer update
 ```
+
+> [!TIP]
+> After a themes update, clear the cache to avoid stale templates errors:
+>
+> ```bash
+> php cecil.phar cache:clear
+> ```
 
 ## License
 
