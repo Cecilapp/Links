@@ -13,9 +13,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  CECIL_VERSION: 9.31.1 # Cecil version used to build the site
-
 jobs:
   build:
     runs-on: ubuntu-latest
